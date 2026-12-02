@@ -63,7 +63,7 @@ install` installs it into Rocq's `user-contrib`.
 Ask deduxit for a certificate in Rocq, then compile it:
 
 ```console
-$ deduxit prove --mix --format rocq --standalone --output mix.v "A, B |- A, B"
+$ deduxit prove linear --mode mix --format rocq --standalone --output mix.v "A, B |- A, B"
 $ rocq compile mix.v                                                  # library installed
 $ rocq compile -Q path/to/rocq-deduxit/theories Deduxit mix.v         # library built in place
 ```
