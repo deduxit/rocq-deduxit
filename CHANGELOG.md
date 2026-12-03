@@ -14,6 +14,14 @@ against 0.4.0. There is no 0.7.0: deduxit 0.7.0's compile against 0.6.0.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-03
+
+One name and one shape per notion, beside deduxit 0.9.0: lemmas renamed
+(the table under "Changed"), what the checkers share proved once, and
+the names deduxit's certificates use listed and compiled as the
+certificates' interface. No certificate uses a renamed name, so a proof
+of your own changes only where it names one of them.
+
 ### Added
 
 - The certificates' interface: every name deduxit's certificates use,
@@ -68,8 +76,8 @@ against 0.4.0. There is no 0.7.0: deduxit 0.7.0's compile against 0.6.0.
   description name the suites in the order ordinary logic, linear logic,
   modal logic, and the opam description names modal logic too.
 - What the checkers share is proved once, in the modules above. Every
-  name the library had keeps its statement: `Check.remove_one`,
-  `IntuitionisticCheck.pick`, `KripkeCheck.mem`, `Soundness.diff_count`,
+  name the library had, but the renamed ones above, keeps its statement:
+  `Check.remove_one`, `IntuitionisticCheck.pick`, `Soundness.diff_count`,
   … are now instances of the shared ones. `cbn` computes them on a
   closed term as before; on an open one it may show the shared function
   (`Multiset.diff …`) where it showed the checker's name. The propositional
@@ -275,6 +283,7 @@ only a first draft of the opam file; nothing of it was published before.
   takes this repository as a pinned input and compiles the certificates
   its exporter writes against it.
 
+[0.9.0]: https://github.com/deduxit/rocq-deduxit/releases/tag/v0.9.0
 [0.8.0]: https://github.com/deduxit/rocq-deduxit/releases/tag/v0.8.0
 [0.6.0]: https://github.com/deduxit/rocq-deduxit/releases/tag/v0.6.0
 [0.4.0]: https://github.com/deduxit/rocq-deduxit/releases/tag/v0.4.0

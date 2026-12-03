@@ -32,7 +32,7 @@ once the release is there, or meanwhile from its tag:
 ```sh
 opam repo add rocq-released https://rocq-prover.org/opam/released   # once
 opam install rocq-deduxit                                            # from the archive
-opam pin add rocq-deduxit https://github.com/deduxit/rocq-deduxit.git#v0.8.0   # or from the tag
+opam pin add rocq-deduxit https://github.com/deduxit/rocq-deduxit.git#v0.9.0   # or from the tag
 opam upgrade rocq-deduxit                                            # later: a newer release from the archive
 opam remove rocq-deduxit                                             # and to remove it
 ```
@@ -45,11 +45,11 @@ takes the archive's release instead.
 library built with nixpkgs' Rocq 9.1:
 
 ```sh
-nix build github:deduxit/rocq-deduxit/v0.8.0    # result/lib/coq/9.1/user-contrib/Deduxit
+nix build github:deduxit/rocq-deduxit/v0.9.0    # result/lib/coq/9.1/user-contrib/Deduxit
 ```
 
 In a flake of your own, take it as an input
-(`inputs.rocq-deduxit.url = "github:deduxit/rocq-deduxit/v0.8.0"`)
+(`inputs.rocq-deduxit.url = "github:deduxit/rocq-deduxit/v0.9.0"`)
 and put `rocq-deduxit.packages.${system}.default` beside
 `rocqPackages.rocq-core` and `rocqPackages.stdlib` in a shell's
 packages; nixpkgs' Rocq setup hook puts it on the load path.
@@ -301,7 +301,7 @@ The documentation of every module is at
 
 ## What it covers
 
-Every certificate deduxit 0.8.0 writes for a countermodel, for
+Every certificate deduxit 0.9.0 writes for a countermodel, for
 `--kernel deduxit` and for modal logic compiles against this library.
 In ordinary logic that covers Kripke countermodels of intuitionistic
 and minimal logic, and at first order finite structures in classical
