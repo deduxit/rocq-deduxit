@@ -99,7 +99,8 @@ nix fmt                                 # nixfmt, taplo, shfmt, shellcheck, ruff
 
 `nix flake check` runs `rocq-deduxit` and `rocq-deduxit-9_N`, `rocq-bridges`, `treefmt`,
 `conventions` (the licence header on every source, no comment naming
-the plan of deduxit's sessions), `typos` (`typos.toml`), `deadnix`,
+the plan of deduxit's sessions), `typos` (`typos.toml`), `release-notes`
+(no line break inside a paragraph of a release's notes), `deadnix`,
 and `actionlint` (the workflow). On this
 machine, run it under the machine lock with few jobs: `flock -o
 /tmp/linlog-machine.lock nix flake check --max-jobs 2 --cores 6`.
@@ -137,14 +138,25 @@ it); Dependabot proposes the bumps (`.github/dependabot.yml`).
 `permissions: contents: read`, `persist-credentials: false`.
 `.github/workflows/release.yml` releases a tag `vX.Y.Z`: the tag must
 equal the opam file's and the citation file's version and the changelog
-must have its dated section, then `nix flake check` and `opam.yml`, a
-GitHub release with the changelog's section and the source archive the
+must have its dated section and the release its notes, then `nix flake
+check` and `opam.yml`, a GitHub release with those notes and the source
+archive the
 job makes with `git archive` and uploads as an asset, with its URL and
 SHA-512 (what the Rocq opam archive's file needs; GitHub's generated
 archive of a tag keeps no stable checksum), and the documentation on
 Pages, whose source the author sets to "GitHub Actions" before the
 first tag. The tag, the release's date and the opam-repository pull
 request are the author's.
+
+A release's notes are `.github/release-notes/X.Y.Z.md`, written in the
+release commit beside the changelog's section and shorter than it: a
+sentence or two on what the release gives a user, then `### New`,
+`### Changed`, `### Fixed` and `### Upgrading` (what a user of the
+previous release must change), each only if it has content, a few
+bullets each, written by `.claude/rules/writing.md`. Every paragraph and
+bullet is one line, since GitHub shows each newline of a release's notes
+as a line break (the check `release-notes`); the workflow adds the link
+to the changelog's section and the opam lines.
 
 ## Version control: jj only
 

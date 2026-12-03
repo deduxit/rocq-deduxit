@@ -2,8 +2,8 @@
 # Licensed under the EUPL
 
 # A tag `vX.Y.Z' releases version X.Y.Z: the flake's checks and the opam
-# installs again, a GitHub release with the changelog's section as its
-# notes and the tag's source archive as an asset, with the URL and SHA-512
+# installs again, a GitHub release with the version's notes and the
+# tag's source archive as an asset, with the URL and SHA-512
 # the Rocq opam archive's file names, and the documentation on the
 # repository's Pages site.
 name: Release
@@ -27,8 +27,9 @@ jobs:
         with:
           persist-credentials: false
       # The tag names the version the opam file and the citation file
-      # state, and the changelog has its section, dated.
-      - name: The tag, the opam file and the changelog agree
+      # state, the changelog has its section, dated, and the release has
+      # its notes.
+      - name: The tag, the opam file, the changelog and the notes agree
         env:
           TAG: ${{ github.ref_name }}
         run: |
@@ -43,6 +44,10 @@ jobs:
           fi
           if ! grep -q "^version: $version$" CITATION.cff; then
             echo "CITATION.cff does not state version $version" >&2
+            exit 1
+          fi
+          if [ ! -s ".github/release-notes/$version.md" ]; then
+            echo ".github/release-notes/$version.md is missing: the release's notes" >&2
             exit 1
           fi
       - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
@@ -72,23 +77,25 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # The notes are the changelog's section, and the URL and checksum of
-      # the source archive, which an opam file's `url' names. The archive
-      # is made here and uploaded with the release: GitHub's own archive of
-      # a tag is generated on demand and keeps no stable checksum.
-      - name: The release, with the changelog's section as its notes
+      # The notes are the version's own, a short summary written for the
+      # release (`.github/release-notes/`), then a link to the changelog's
+      # section and the URL and checksum of the source archive, which an
+      # opam file's `url' names. The archive is made here and uploaded
+      # with the release: GitHub's own archive of a tag is generated on
+      # demand and keeps no stable checksum.
+      - name: The release, with its notes
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
           REPOSITORY: ${{ github.repository }}
         run: |
           version=${TAG#v}
-          awk -v head="## [$version]" '
-            index($0, head) == 1 { on = 1; next }
-            on && /^## \[/ { exit }
-            on && /^\[[^]]*\]: / { exit }
-            on { print }
-          ' CHANGELOG.md >notes.md
+          date=$(sed -n "s/^## \\[$version\\] - \\([0-9-]*\\)$/\\1/p" CHANGELOG.md)
+          anchor="$(printf '%s' "$version" | tr -d .)---$date"
+          {
+            printf '%s\n\n' "$(cat ".github/release-notes/$version.md")"
+            echo "Every change: [CHANGELOG.md](https://github.com/$REPOSITORY/blob/$TAG/CHANGELOG.md#$anchor)."
+          } >notes.md
           archive="rocq-deduxit-$version.tar.gz"
           git archive --format=tar.gz --prefix="rocq-deduxit-$version/" --output="$archive" HEAD
           url="https://github.com/$REPOSITORY/releases/download/$TAG/$archive"
